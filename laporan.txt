@@ -1,0 +1,43 @@
+Laporan Perbaikan Kopi Senja
+
+Tanggal: 2026-08-29
+
+Ringkasan
+- Perbaikan difokuskan pada masalah paling berdampak terhadap Lighthouse: hero media berat, JS awal, dan aksesibilitas dasar.
+- Yang bisa dikerjakan di repo sudah diterapkan. Sisanya memerlukan alat kompresi media khusus atau environment build yang lengkap.
+
+Yang sudah diperbaiki
+1. Hero media berat
+   - Video background autoplay di hero dihapus dan diganti dengan background image statis yang dioptimasi dengan Next Image.
+   - Ini mengurangi beban awal paling signifikan dan membantu menurunkan LCP serta byte weight.
+
+2. Pemuatan komponen berat
+   - Beberapa section yang besar dimasukkan ke dynamic import agar tidak dibundel di initial render.
+   - Ini membantu pemisahan kode dan mengurangi payload awal.
+
+3. Hydration mismatch / custom cursor
+   - Custom cursor hanya aktif di pointer desktop, dan tidak aktif di touch device / layar kecil.
+   - CSS global tidak lagi memaksa `cursor: none` di seluruh page secara agresif.
+
+4. Accessibility
+   - `iframe` Google Maps diberi `title`.
+   - Form reservasi sudah terhubung label-to-input dengan `htmlFor` dan `id`.
+   - Tombol navigasi, tombol jumlah tamu, dan link sosial diberi `aria-label` yang jelas.
+   - Kontras teks sekunder di beberapa area ditingkatkan agar lebih readable.
+
+5. SEO dasar
+   - Metadata Open Graph/Twitter diperbarui ke gambar yang valid.
+   - `metadataBase` dan `canonical` ditambahkan.
+   - `robots.txt` dan `sitemap.xml` dibuat.
+
+Yang belum dilakukan / butuh alat tambahan
+- Kompresi video background (`.mp4` / `.webm`) manual tidak dilakukan karena membutuhkan alat media optimization khusus dan pengecekan visual yang sensitif.
+- Pengurangan kualitas gambar secara besar-besaran atau re-export semua asset masih memerlukan proses produksi media yang terpisah dari kode.
+
+Catatan validasi
+- Build aplikasi di lingkungan saat ini masih terhambat oleh native dependency `lightningcss` (`lightningcss.linux-arm64-gnu.node`), yang merupakan masalah environment/toolchain lokal bukan bug aplikasi.
+- Karena itu, validasi build penuh tidak bisa diselesaikan di runtime yang dipakai saat ini.
+
+Status akhir
+- Perbaikan yang bisa dilakukan dari sisi code dan pengoptimalan awal sudah dilakukan.
+- Sisanya adalah optimasi media dan benchmark lanjutan yang memerlukan environment build dan alat yang lebih lengkap.

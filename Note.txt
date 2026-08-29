@@ -1,0 +1,38 @@
+pakai komponen bawaan Next.js (import Image from 'next/image') untuk image
+
+Kompres Video: Pastikan video 3 MB Anda sudah dalam format .mp4 (codec H.264) atau format .webm.
+
+Kompres Gambar:
+Masukkan foto tersebut ke situs kompresi gratis seperti TinyPNG atau ubah formatnya ke .webp terlebih dahulu agar ukurannya mengecil di bawah 200 KB tanpa mengurangi ketajaman visualnya.
+
+1. Gunakan Gambar Placeholder (Video Poster) — Paling Efektif
+<video 
+  autoPlay 
+  loop 
+  muted 
+  playsInline 
+  poster="/video-placeholder.webp" // 🌟 Menampilkan gambar instan di awal
+  className="w-full h-full object-cover"
+>
+  <source src="/209424_tiny.mp4" type="video/mp4" />
+</video>
+
+<video 
+  autoPlay 
+  loop 
+  muted 
+  playsInline 
+  preload="metadata" // 🌟 Mencegah browser langsung mengunduh video secara agresif
+  poster="/video-placeholder.webp"
+  className="w-full h-full object-cover"
+>
+  <source src="/209424_tiny.mp4" type="video/mp4" />
+</video>
+
+3. Lakukan Kompresi Video Ulang ke Format .webm
+<video autoPlay loop muted playsInline preload="metadata" poster="/video-placeholder.webp">
+  {/* Browser akan mencoba memuat format webm yang super ringan dulu */}
+  <source src="/209424_tiny.webm" type="video/webm" /> 
+  {/* Jika browser tidak mendukung webm, baru dia beralih ke mp4 */}
+  <source src="/209424_tiny.mp4" type="video/mp4" />
+</video>
