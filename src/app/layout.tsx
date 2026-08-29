@@ -83,7 +83,7 @@ export const metadata: Metadata = {
 
   // Icons
   icons: {
-    icon: "/favicon.ico",
+    icon: "./favicon.ico",
     shortcut: "/favicon-16x16.png",
     apple: "/apple-touch-icon.png",
   },
@@ -99,6 +99,7 @@ export default function RootLayout({
       <head>
         {/* Preconnect ke domain eksternal untuk performa */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+         <link rel="icon" href="./42760.png" />
       </head>
       <body
         className={`${cormorant.variable} ${inter.variable} antialiased bg-senja-cream text-senja-brown dark:bg-senja-brown dark:text-senja-cream transition-colors duration-500`}
