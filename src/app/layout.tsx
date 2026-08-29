@@ -20,7 +20,7 @@ const inter = Inter({
 
 // Metadata lengkap untuk SEO
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kopisenja.vercel.app"),
+  metadataBase: new URL("https://kopisenja-eight.vercel.app"),
   alternates: {
     canonical: "/",
   },
@@ -48,14 +48,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    url: "https://kopisenja.vercel.app",
+    url: "https://kopisenja-eight.vercel.app",
     siteName: "Kopi Senja",
     title: "Kopi Senja | Specialty Coffee Shop Jakarta",
     description:
       "Nikmati setiap tetes senja dengan kopi berkualitas dari petani lokal Indonesia.",
     images: [
       {
-        url: "/kopi-senja-hero.webp",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Kopi Senja - Specialty Coffee Shop",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kopi Senja | Specialty Coffee Shop Jakarta",
     description: "Nikmati setiap tetes senja dengan kopi berkualitas.",
-    images: ["/kopi-senja-hero.webp"],
+    images: ["/og-image.png"],
   },
 
   // Robots
@@ -83,9 +83,9 @@ export const metadata: Metadata = {
 
   // Icons
   icons: {
-    icon: "./favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
   },
 };
 
@@ -99,7 +99,6 @@ export default function RootLayout({
       <head>
         {/* Preconnect ke domain eksternal untuk performa */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-         <link rel="icon" href="./42760.png" />
       </head>
       <body
         className={`${cormorant.variable} ${inter.variable} antialiased bg-senja-cream text-senja-brown dark:bg-senja-brown dark:text-senja-cream transition-colors duration-500`}
