@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
-import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import PostHogProvider from "@/components/posthog-provider";
@@ -97,8 +96,6 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
-        {/* Preconnect ke domain eksternal untuk performa */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
       </head>
       <body
         className={`${cormorant.variable} ${inter.variable} antialiased bg-senja-cream text-senja-brown dark:bg-senja-brown dark:text-senja-cream transition-colors duration-500`}

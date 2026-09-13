@@ -23,35 +23,16 @@
     font-family: var(--font-inter);
   }
 
-  body {
-    cursor: none;
+  main > section:not(#home) {
+    content-visibility: auto;
+    contain-intrinsic-size: 800px;
   }
 
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  [data-hoverable],
-  [data-cursor-hover],
-  .magnetic-btn {
-    cursor: none !important;
-  }
+  @media (hover: hover) and (pointer: fine) {
+    body {
+      cursor: none;
+    }
 
-  .cursor-map-hover,
-  .cursor-map-hover * {
-    cursor: default !important;
-  }
-
-  .map-shell,
-  .map-shell *,
-  iframe,
-  .map-iframe {
-    cursor: default !important;
-  }
-
-  @media (max-width: 768px) {
-    body,
     a,
     button,
     input,
@@ -59,12 +40,20 @@
     select,
     [data-hoverable],
     [data-cursor-hover],
-    .magnetic-btn,
+    .magnetic-btn {
+      cursor: none !important;
+    }
+
     .cursor-map-hover,
-    .cursor-map-hover * {
-      cursor: auto !important;
+    .cursor-map-hover *,
+    .map-shell,
+    .map-shell *,
+    iframe,
+    .map-iframe {
+      cursor: default !important;
     }
   }
+
 }
 
 /* ========================================
@@ -123,6 +112,13 @@
   pointer-events: none;
   z-index: 9998;
   animation: grain 8s steps(10) infinite;
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .grain-overlay,
+  .animate-marquee {
+    display: none;
+  }
 }
 
 @keyframes grain {

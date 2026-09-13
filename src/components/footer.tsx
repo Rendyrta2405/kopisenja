@@ -104,7 +104,9 @@ export default function Footer() {
                 aria-label={`Sosial media ${social.label}`}
                 className="w-10 h-10 rounded-full border border-senja-cream/20 flex items-center justify-center hover:bg-senja-gold hover:text-senja-brown hover:border-senja-gold transition-all text-sm"
               >
-                 <i className={`fa-brands ${social.icon}`} aria-hidden="true"></i>
+                 <span aria-hidden="true">
+                   {social.label === "Instagram" ? "◎" : social.label === "Facebook" ? "f" : social.label === "Twitter" ? "𝕏" : "♪"}
+                 </span>
               </a>
             ))}
           </div>

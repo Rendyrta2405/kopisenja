@@ -1,6 +1,5 @@
 "use client";
 
-import posthog from "posthog-js";
 import { useState, FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BookingFormData, generateWhatsAppUrl } from "@/data/contact-data";
@@ -31,7 +30,7 @@ export default function BookingForm() {
   };
 
   const validate = (): boolean => {
-    const newErrors: any = {};
+    const newErrors: Partial<Record<keyof BookingFormData, string>> = {};
     if (!formData.name.trim()) newErrors.name = "Nama wajib diisi";
     if (!formData.phone.trim()) newErrors.phone = "Nomor HP wajib diisi";
     if (!formData.date) newErrors.date = "Tanggal wajib diisi";
@@ -46,6 +45,7 @@ export default function BookingForm() {
 
     setIsSubmitting(true);
 
+    const { default: posthog } = await import("posthog-js");
     posthog.identify(formData.phone, {
        name: formData.name,
        phone: formData.phone,

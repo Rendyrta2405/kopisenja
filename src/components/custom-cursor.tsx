@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function CustomCursor() {
+  const [isDesktopPointer, setIsDesktopPointer] = useState(false);
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
   const cursorXSpring = useSpring(cursorX, { stiffness: 500, damping: 50 });
@@ -12,6 +13,17 @@ export default function CustomCursor() {
   const [isMapHovering, setIsMapHovering] = useState(false);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const updatePointerType = () => setIsDesktopPointer(mediaQuery.matches);
+    updatePointerType();
+    mediaQuery.addEventListener("change", updatePointerType);
+
+    return () => mediaQuery.removeEventListener("change", updatePointerType);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktopPointer) return;
+
     const moveCursor = (event: MouseEvent) => {
       cursorX.set(event.clientX);
       cursorY.set(event.clientY);
@@ -59,7 +71,9 @@ export default function CustomCursor() {
       window.removeEventListener("mouseout", handleMouseLeave);
       document.body.classList.remove("cursor-map-hover");
     };
-  }, [cursorX, cursorY, isMapHovering]);
+  }, [cursorX, cursorY, isDesktopPointer, isMapHovering]);
+
+  if (!isDesktopPointer) return null;
 
   return (
     <>

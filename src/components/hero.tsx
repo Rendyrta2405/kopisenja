@@ -16,15 +16,16 @@ const HERO_IMAGE = "/kopi-senja-hero.webp";
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isDOMLoaded, setIsDOMLoaded] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    setIsDOMLoaded(false);
-    return () => window.removeEventListener("resize", checkMobile);
+    if (!window.matchMedia("(min-width: 768px)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const enableVideo = () => setShowVideo(true);
+    const idle = window.setTimeout(enableVideo, 2500);
+    return () => {
+      window.clearTimeout(idle);
+    };
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -54,40 +55,11 @@ export default function Hero() {
     visible: { transition: { staggerChildren: 0.15, delayChildren: 0.5 } },
   };
 
-  useEffect(() => {
-    // 1. Saat komponen dimuat dan status masih LOADING: kunci scroll
-    if (isDOMLoaded) {
-      document.body.style.overflow = "hidden";
-    } else {
-      // 2. Saat LOADING SELESAI: kembalikan scroll seperti semula
-      document.body.style.overflow = "unset";
-    }
-
-    // Fungsi pembersihan (cleanup function) jika komponen di-unmount tiba-tiba
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isDOMLoaded]);
-
   return (
     <section ref={containerRef} id="home" className="relative h-screen overflow-hidden bg-black">
-      {isDOMLoaded && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-black">
-          <Image src={HERO_IMAGE} alt="" fill priority sizes="100vw" className="object-cover opacity-40" />
-          <div className="relative z-10 text-center text-white">
-            <div className="mb-6 text-7xl">☕</div>
-            <p className="text-senja-gold text-5xl font-bold" style={{ fontFamily: "var(--font-cormorant)" }}>
-              Kopi Senja
-            </p>
-            <p className="mt-4 text-white/70 uppercase tracking-wider">Loading...</p>
-          </div>
-        </div>
-      )}
-
-       {!isDOMLoaded && (
-          <>
+      <>
             <motion.div style={{ y: backgroundY }} className="absolute inset-0 z-0">
-              {isMobile ? (
+              {!showVideo ? (
                 <Image
                   src={HERO_IMAGE}
                   alt="Interior Kopi Senja"
@@ -104,7 +76,7 @@ export default function Hero() {
                   loop
                   muted
                   playsInline
-                  preload="auto"
+                  preload="metadata"
                   poster={HERO_IMAGE}
                   className="h-full w-full scale-110 object-cover"
                 >
@@ -168,7 +140,6 @@ export default function Hero() {
               <motion.div animate={{ y: [0, 10, 0] }} transition={{ duration: 1.5, repeat: Infinity }} className="h-12 w-px bg-gradient-to-b from-white/60 to-transparent" />
             </motion.div>
           </>
-       )}
     </section>
   );
 }

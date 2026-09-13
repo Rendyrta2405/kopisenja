@@ -156,7 +156,7 @@ export default function InstagramFeed() {
                 {/* Instagram icon */}
                 <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 overlay-ig transition-opacity duration-500 delay-100">
                   <span className="text-white text-lg">
-                     <i className="fa-brands fa-instagram"></i>
+                     ◎
                   </span>
                 </div>
               </div>
@@ -179,7 +179,7 @@ export default function InstagramFeed() {
             className="inline-flex items-center gap-3 px-10 py-5 bg-senja-brown dark:bg-senja-cream text-senja-cream dark:text-senja-brown font-medium tracking-wider uppercase text-sm hover:bg-senja-gold hover:text-senja-brown transition-all duration-300"
             data-hoverable
           >
-            <span className="text-xl"><i className="fa-brands fa-instagram"></i></span>
+            <span className="text-xl">◎</span>
             <span>Follow @kopisenja</span>
             <span className="text-xl">→</span>
           </motion.a>
